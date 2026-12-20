@@ -23,8 +23,9 @@ All four estimators share the factory interface in `src/models.py` and are train
 
 ```bash
 python -m src.run_all
+pytest -v
 ```
 
-This creates the split indices, trains all four models, evaluates held-out test metrics once, benchmarks single-sample latency (`batch_size=1`, 30 warmup + 500 timed runs), records serialized model size and complexity, and writes `results/benchmark.json`, `results/benchmark.txt`, and `results/auc_vs_latency.png`.
+`src.run_all` creates the split indices, trains all four models, evaluates held-out test metrics once, benchmarks single-sample latency (`batch_size=1`, 30 warmup + 500 timed runs), records serialized model size and complexity, and writes `results/benchmark.json`, `results/benchmark.txt`, and `results/auc_vs_latency.png`.
 
-Status: benchmark and end-to-end runner implemented (`src/benchmark.py`, `src/run_all.py`).
+Status: pytest suite and CI workflow added (`tests/test_study.py`, `.github/workflows/ci.yml`).
