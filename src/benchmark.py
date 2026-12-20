@@ -118,7 +118,7 @@ def format_benchmark_table(rows: list[dict[str, Any]], meta: dict[str, Any]) -> 
 
 def _marker_size(size_kb: float) -> float:
     """Map serialized model size (KB) to scatter marker area (pt^2)."""
-    return 70.0 + 42.0 * float(np.sqrt(max(size_kb, 0.1)))
+    return 60.0 + 30.0 * float(np.sqrt(max(size_kb, 0.1)))
 
 
 def save_auc_vs_latency_chart(
@@ -140,10 +140,16 @@ def save_auc_vs_latency_chart(
 
     # Offset labels per model (dx, dy in points) to prevent overlap across runs.
     label_offsets = {
-        "dummy": (12, 10),
-        "logreg": (14, -22),
-        "random_forest": (-18, -32),
-        "hist_gb": (14, -22),
+        "dummy": (14, 14),
+        "logreg": (0, -48),
+        "hist_gb": (0, -56),
+        "random_forest": (0, -56),
+    }
+    label_align = {
+        "dummy": "left",
+        "logreg": "center",
+        "hist_gb": "center",
+        "random_forest": "center",
     }
 
     xs = [row["latency"]["mean_ms"] for row in rows]
@@ -193,7 +199,7 @@ def save_auc_vs_latency_chart(
         short = SHORT_NAMES.get(name, name)
         label = f"{short}\nAUC={y_auc:.4f}, {x_mean:.2f} ms\n({size_kb:.1f} KB)"
         dx, dy = label_offsets.get(name, (10, 10))
-        ha = "right" if dx < 0 else "left"
+        ha = label_align.get(name, "left")
         ax.annotate(
             label,
             xy=(x_mean, y_auc),
@@ -215,21 +221,22 @@ def save_auc_vs_latency_chart(
 
     ax.set_xscale("log")
     ax.set_xlim(x_min, x_max)
-    ax.set_ylim(0.42, 1.07)
+    ax.set_ylim(0.42, 1.09)
     ax.set_xlabel("Single-sample inference latency (ms, log scale) — dot = mean, tick = p95", fontsize=10)
     ax.set_ylabel("Held-out Test ROC-AUC", fontsize=10)
-    ax.set_title(
+    fig.suptitle(
         "Test ROC-AUC vs. Single-Sample Inference Latency",
-        fontsize=12.5,
+        fontsize=12.8,
         fontweight="bold",
-        pad=20,
+        y=0.96,
     )
     fig.text(
         0.5,
-        0.915,
-        f"Breast Cancer Wisconsin (test n=114) | Marker area scales with joblib size (KB) | {meta['cpu_model']}",
+        0.905,
+        f"Breast Cancer Wisconsin (test n={meta['test_samples']}) | "
+        f"Marker area scales with joblib size (KB) | {meta['cpu_model']}",
         ha="center",
-        fontsize=8.3,
+        fontsize=8.5,
         color="#4b5563",
     )
 
@@ -257,16 +264,17 @@ def save_auc_vs_latency_chart(
         handles=legend_handles,
         title="Model file size",
         title_fontsize=8.5,
-        fontsize=8,
+        fontsize=8.2,
         loc="lower right",
         frameon=True,
         facecolor="white",
         edgecolor="#cbd5e1",
-        labelspacing=1.2,
-        borderpad=0.8,
+        labelspacing=2.0,
+        handletextpad=1.2,
+        borderpad=1.1,
     )
 
-    fig.tight_layout(rect=(0, 0, 1, 0.90))
+    fig.tight_layout(rect=(0, 0, 1, 0.89))
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output_path, dpi=160)
     plt.close(fig)

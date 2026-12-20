@@ -1,0 +1,11 @@
+Model Comparison Study — Held-Out Test Benchmark
+CPU: 12th Gen Intel(R) Core(TM) i5-12450H (12 logical cores) | Python 3.11.15 | scikit-learn 1.8.0
+Split: 60/20/20 stratified (seed=42) | Latency: batch_size=1, 30 warmup + 500 timed runs
+--------------------------------------------------------------------------------------------------------------------------
+Model                     Val AUC  Test AUC      F1    Prec     Rec   Mean ms    p95 ms   Size KB Complexity              
+--------------------------------------------------------------------------------------------------------------------------
+Dummy (most_frequent)      0.5000    0.5000  0.7676  0.6228  1.0000    0.0806    0.0865      0.57 1 constant              
+LogisticRegression         1.0000    0.9971  0.9930  0.9861  1.0000    0.1065    0.1138      2.24 31 weights (+60 scaler) 
+RandomForestClassifier     0.9970    0.9912  0.9429  0.9565  0.9296    6.9939    7.4013    529.71 200 trees / 5,802 nodes 
+HistGradientBoosting       0.9964    0.9954  0.9790  0.9722  0.9859    1.2873    1.6675    339.80 200 trees / 4,326 nodes 
+--------------------------------------------------------------------------------------------------------------------------

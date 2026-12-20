@@ -1,0 +1,22 @@
+{
+  "model": "logreg",
+  "display_name": "LogisticRegression",
+  "seed": 42,
+  "train_samples": 341,
+  "val_samples": 114,
+  "train_time_s": 0.222167,
+  "checkpoint": "logreg.joblib",
+  "complexity": {
+    "count": 31,
+    "unit": "weights",
+    "scaler_params": 60,
+    "summary": "31 weights (+60 scaler)"
+  },
+  "val": {
+    "roc_auc": 1.0,
+    "f1": 0.993007,
+    "precision": 1.0,
+    "recall": 0.986111,
+    "accuracy": 0.991228
+  }
+}

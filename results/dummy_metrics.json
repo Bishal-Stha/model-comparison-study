@@ -1,0 +1,21 @@
+{
+  "model": "dummy",
+  "display_name": "Dummy (most_frequent)",
+  "seed": 42,
+  "train_samples": 341,
+  "val_samples": 114,
+  "train_time_s": 0.000253,
+  "checkpoint": "dummy.joblib",
+  "complexity": {
+    "count": 1,
+    "unit": "constant",
+    "summary": "1 constant"
+  },
+  "val": {
+    "roc_auc": 0.5,
+    "f1": 0.774194,
+    "precision": 0.631579,
+    "recall": 1.0,
+    "accuracy": 0.631579
+  }
+}
