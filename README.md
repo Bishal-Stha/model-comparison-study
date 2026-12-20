@@ -19,4 +19,12 @@ All four estimators share the factory interface in `src/models.py` and are train
 - `random_forest`: `RandomForestClassifier(n_estimators=200, n_jobs=1)`
 - `hist_gb`: `HistGradientBoostingClassifier(max_iter=200)`
 
-Status: training pipeline implemented (`src/models.py`, `src/train.py`).
+## Reproduce
+
+```bash
+python -m src.run_all
+```
+
+This creates the split indices, trains all four models, evaluates held-out test metrics once, benchmarks single-sample latency (`batch_size=1`, 30 warmup + 500 timed runs), records serialized model size and complexity, and writes `results/benchmark.json`, `results/benchmark.txt`, and `results/auc_vs_latency.png`.
+
+Status: benchmark and end-to-end runner implemented (`src/benchmark.py`, `src/run_all.py`).
