@@ -10,4 +10,13 @@ A small, reproducible benchmark comparing three distinct tabular binary classifi
 - **Shape**: 569 samples, 30 numeric features, binary target (`0` = malignant, `1` = benign)
 - **Split**: One stratified 60/20/20 train/val/test split (`seed=42`), saved to `results/split_indices.json` so every model uses the exact same rows.
 
-Status: data splitting implemented (`src/data.py`).
+## Models
+
+All four estimators share the factory interface in `src/models.py` and are trained solely on the training split with validation metrics logged in `src/train.py` (the test split is never touched during training):
+
+- `dummy`: `DummyClassifier(strategy="most_frequent")` baseline
+- `logreg`: `Pipeline([StandardScaler(), LogisticRegression(max_iter=1000)])`
+- `random_forest`: `RandomForestClassifier(n_estimators=200, n_jobs=1)`
+- `hist_gb`: `HistGradientBoostingClassifier(max_iter=200)`
+
+Status: training pipeline implemented (`src/models.py`, `src/train.py`).
